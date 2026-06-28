@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    url: "jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3307}/taskdb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true"
+    username: ${MYSQL_USER:taskuser}
+    password: ${MYSQL_PASSWORD:taskpass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: UTC
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+app:
+  cache:
+    points-ttl-seconds: ${POINTS_CACHE_TTL_SECONDS:600}
+  mq:
+    name-server: ${ROCKETMQ_NAMESRV:localhost:9876}
+    producer-group: ${ROCKETMQ_PRODUCER_GROUP:points-producer-group}
+    topic: ${ROCKETMQ_TOPIC:user-points-topic}
+    max-retries: ${ROCKETMQ_MAX_RETRIES:3}
+    retry-interval-ms: ${ROCKETMQ_RETRY_INTERVAL_MS:200}
