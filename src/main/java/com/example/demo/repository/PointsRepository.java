@@ -17,6 +17,9 @@ public class PointsRepository {
     @Autowired
     private PointsMapper pointsMapper;
 
+    /**
+     * Insert a points record and return the persisted row.
+     */
     public PointsRecord insert(PointsRecord record) {
         try {
             pointsMapper.insert(record);
@@ -30,6 +33,9 @@ public class PointsRepository {
         }
     }
 
+    /**
+     * Find a points record by id.
+     */
     public Optional<PointsRecord> findById(Long id) {
         try {
             return Optional.ofNullable(pointsMapper.findById(id));
@@ -38,6 +44,9 @@ public class PointsRepository {
         }
     }
 
+    /**
+     * Sum all points for a user.
+     */
     public long sumByUserId(String userId) {
         try {
             Long total = pointsMapper.sumByUserId(userId);
@@ -47,6 +56,9 @@ public class PointsRepository {
         }
     }
 
+    /**
+     * Update the reason for a points record.
+     */
     public int updateReason(Long id, String reason) {
         try {
             return pointsMapper.updateReason(id, reason);
@@ -55,6 +67,9 @@ public class PointsRepository {
         }
     }
 
+    /**
+     * Delete all points records for a user.
+     */
     public int deleteByUserId(String userId) {
         try {
             return pointsMapper.deleteByUserId(userId);

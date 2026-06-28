@@ -33,11 +33,17 @@ public class PointsController {
     @Autowired
     private PointsService pointsService;
 
+    /**
+     * Get Leaderboard
+     */
     @GetMapping("/leaderboard")
     public ApiResponse<List<LeaderboardEntryResponse>> getLeaderboard() {
         return ApiResponse.success(HttpStatus.OK.value(), pointsService.getLeaderboard());
     }
 
+    /**
+     * Add User Points
+     */
     @PostMapping
     public ResponseEntity<ApiResponse<PointsResponse>> addPoints(@Valid @RequestBody AddPointsRequest request) {
         return ResponseEntity
@@ -45,12 +51,18 @@ public class PointsController {
                 .body(ApiResponse.success(HttpStatus.CREATED.value(), pointsService.addPoints(request)));
     }
 
+    /**
+     * Get Total Points
+     */
     @GetMapping("/{userId}")
     public ApiResponse<TotalPointsResponse> getTotal(
             @PathVariable @NotBlank(message = "userId cannot be blank") String userId) {
         return ApiResponse.success(HttpStatus.OK.value(), pointsService.getTotal(userId));
     }
 
+    /**
+     * Update Reason
+     */
     @PutMapping("/{id}")
     public ApiResponse<Boolean> updateReason(
             @PathVariable @Min(value = 1, message = "id must be >= 1") Long id,
@@ -58,6 +70,9 @@ public class PointsController {
         return ApiResponse.success(HttpStatus.OK.value(), pointsService.updateReason(id, request));
     }
 
+    /**
+     * Delete User Points
+     */
     @DeleteMapping("/{userId}")
     public ApiResponse<Boolean> deletePoints(
             @PathVariable @NotBlank(message = "userId cannot be blank") String userId) {

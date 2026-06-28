@@ -102,6 +102,9 @@ public class PointsServiceImpl implements PointsService {
         return true;
     }
 
+    /**
+     * Run non-critical side effects without failing the main business flow
+     */
     private void runBestEffort(Runnable action, String actionName) {
         try {
             action.run();
@@ -110,6 +113,9 @@ public class PointsServiceImpl implements PointsService {
         }
     }
 
+    /**
+     * Execute side effects only after the database transaction commits successfully
+     */
     private void afterCommit(Runnable action) {
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
             action.run();

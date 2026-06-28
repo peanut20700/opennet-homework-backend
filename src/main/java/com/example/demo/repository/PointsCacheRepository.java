@@ -26,6 +26,9 @@ public class PointsCacheRepository {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
+    /**
+     * Get cached total points for a user.
+     */
     public Optional<Long> getTotal(String userId) {
         try {
             String value = redisTemplate.opsForValue().get(totalKey(userId));
@@ -39,6 +42,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Cache total points only when the key does not already exist.
+     */
     public void setTotalNxEx(String userId, long total, long ttlSeconds) {
         try {
             redisTemplate.opsForValue().setIfAbsent(totalKey(userId), Long.toString(total), Duration.ofSeconds(ttlSeconds));
@@ -47,6 +53,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Delete cached total points for a user.
+     */
     public void deleteTotal(String userId) {
         try {
             redisTemplate.delete(totalKey(userId));
@@ -55,6 +64,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Increment a user's leaderboard score.
+     */
     public void incrementLeaderboard(String userId, long amount) {
         try {
             redisTemplate.opsForZSet().incrementScore(LEADERBOARD_KEY, userId, amount);
@@ -63,6 +75,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Remove a user from the leaderboard.
+     */
     public void removeFromLeaderboard(String userId) {
         try {
             redisTemplate.opsForZSet().remove(LEADERBOARD_KEY, userId);
@@ -71,6 +86,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Get top leaderboard entries.
+     */
     public List<LeaderboardEntryResponse> getLeaderboard(int size) {
         try {
             Set<ZSetOperations.TypedTuple<String>> rows =
@@ -94,6 +112,9 @@ public class PointsCacheRepository {
         }
     }
 
+    /**
+     * Build the Redis key for cached total points.
+     */
     private String totalKey(String userId) {
         return TOTAL_KEY_PREFIX + userId;
     }
