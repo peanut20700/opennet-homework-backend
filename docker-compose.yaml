@@ -54,10 +54,15 @@ services:
       - "10909:10909"
     environment:
       NAMESRV_ADDR: rocketmq-namesrv:9876
+      ROCKETMQ_BROKER_IP: ${ROCKETMQ_BROKER_IP:-host.docker.internal}
       JAVA_OPT_EXT: "-Xms512m -Xmx512m -Xmn256m"
     volumes:
-      - ./broker.conf:/home/rocketmq/rocketmq-5.1.4/conf/broker.conf
-    command: sh mqbroker -c /home/rocketmq/rocketmq-5.1.4/conf/broker.conf
+      - ./broker.conf:/home/rocketmq/rocketmq-5.1.4/conf/broker.conf.template
+    command: >
+      sh -c "sed 's|__BROKER_IP__|${ROCKETMQ_BROKER_IP:-host.docker.internal}|g'
+      /home/rocketmq/rocketmq-5.1.4/conf/broker.conf.template
+      > /home/rocketmq/rocketmq-5.1.4/conf/broker.conf
+      && sh mqbroker -c /home/rocketmq/rocketmq-5.1.4/conf/broker.conf"
 
   rocketmq-console:
     image: styletang/rocketmq-console-ng:1.0.0

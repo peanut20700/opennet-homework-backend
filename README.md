@@ -130,6 +130,16 @@ To start the services:
 docker-compose up -d
 ```
 
+By default, RocketMQ advertises `host.docker.internal:10911`, which works well
+on Windows with Docker Desktop.
+
+On macOS, if both the host Spring Boot application and the Docker-based
+RocketMQ Console need to connect to the broker, advertise your Mac host IP:
+
+```commandline
+ROCKETMQ_BROKER_IP=$(ipconfig getifaddr en0) docker-compose up -d
+```
+
 MySQL credentials:
 - User: taskuser
 - Password: taskpass
